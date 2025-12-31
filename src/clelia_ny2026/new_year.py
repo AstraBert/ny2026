@@ -1,5 +1,7 @@
 import time
+import nava
 
+from importlib.resources import files
 from rich.live import Live
 from rich.text import Text
 from rich.style import Style
@@ -18,6 +20,16 @@ HAPPY_NY = """
 """
 
 
+def play_sound() -> int | None:
+    file = files("clelia_ny2026").joinpath("fireworks.mp3")
+    if file.is_file():
+        thread_id = nava.play(sound_path=str(file), async_mode=True)
+    else:
+        print("File not found")
+        thread_id = None
+    return thread_id
+
+
 def main() -> None:
     text_split = HAPPY_NY.splitlines(keepends=True)
     text = Text(
@@ -25,7 +37,10 @@ def main() -> None:
         style=Style(color=Color.from_rgb(245, 161, 39)),
         justify="full",
     )
+    thread_id = play_sound()
     with Live(text, refresh_per_second=4):
         for t in text_split:
             time.sleep(0.5)
             text.append_text(text=Text(text=t))
+    if thread_id is not None:
+        nava.stop(thread_id)
