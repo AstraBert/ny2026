@@ -1,5 +1,6 @@
 import time
 import nava
+import sys
 
 from importlib.resources import files
 from rich.live import Live
@@ -31,13 +32,18 @@ def play_sound() -> int | None:
 
 
 def main() -> None:
+    with_sound = False
+    if len(sys.argv) == 2 and sys.argv[1] == "sound":
+        with_sound = True
     text_split = HAPPY_NY.splitlines(keepends=True)
     text = Text(
         text=text_split[0],
         style=Style(color=Color.from_rgb(245, 161, 39)),
         justify="full",
     )
-    thread_id = play_sound()
+    thread_id: int | None = None
+    if with_sound:
+        thread_id = play_sound()
     with Live(text, refresh_per_second=4):
         for t in text_split:
             time.sleep(0.5)
