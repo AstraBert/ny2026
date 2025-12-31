@@ -11,5 +11,8 @@ uv tool install clelia-ny2026
 Run:
 
 ```bash
+# without sound effect
 cleny
+# with sound effect
+cleny sound
 ```
